@@ -3,7 +3,6 @@ package db
 import (
 	"context"
 	"log"
-
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
@@ -29,9 +28,9 @@ func (db *Database) Disconnect() error {
 	if db.Client == nil {
 		return nil
 	}
-	err := db.Disconnect(context.TODO())
+	err := db.Client.Disconnect(context.TODO())
 	if err != nil {
-		return nil
+		return err
 	}
 	log.Println("Disconnected from MongoDB.")
 	return nil
