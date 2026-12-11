@@ -22,6 +22,9 @@ func (q *Queue) Enqueue(url string) {
 func (q *Queue) Dequeue() (string, bool) {
 	q.mu.Lock()
 	defer q.mu.Unlock()
+	if q.length == 0 {
+		return "", false
+	}
 	url := q.urls[0]
 	q.urls = q.urls[1:]
 	q.length--
